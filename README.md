@@ -44,7 +44,7 @@ xcodebuild -project BlobCamera.xcodeproj -scheme "Blob Camera" -configuration De
 Requires macOS 14+. The shaders need Xcode's Metal Toolchain (`xcodebuild -downloadComponent
 MetalToolchain`, or Xcode → Settings → Components). The app is sandboxed with the camera and
 audio-input entitlements; macOS asks for the camera on first launch, and for the microphone only
-when you pick one. The app icon is drawn by `marketing/icons/render-app-icon.swift`.
+when you pick one. The app icon is `marketing/icons/app-icon-art.png`, framed by `marketing/icons/frame-app-icon.swift`.
 
 ## Structure
 

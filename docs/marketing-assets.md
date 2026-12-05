@@ -46,8 +46,9 @@ looping cleanly; record with `screencapture -v` and crop around the bubble (keep
 
 ## App icon and link card
 
-- **App icon:** `swift marketing/icons/render-app-icon.swift .` writes every size of
-  `BlobCamera/Assets.xcassets/AppIcon.appiconset` and the site's `icon.png`, `apple-touch-icon.png`
-  and `favicon.png`. `--person --preview out.png` renders the alternative with a head and shoulders.
+- **App icon:** the artwork is `marketing/icons/app-icon-art.png`. `swift
+  marketing/icons/frame-app-icon.swift` crops its tile onto macOS's icon grid and writes every size
+  of `BlobCamera/Assets.xcassets/AppIcon.appiconset` and the site's `icon.png`,
+  `apple-touch-icon.png` and `favicon.png`; `--preview out.png` renders only the 1024 px icon.
 - **Link card** (`site/og.png`, 1200×630): render `marketing/og/og.html` with headless Chrome (the
   command is at the top of the file).
