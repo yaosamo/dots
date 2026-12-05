@@ -60,7 +60,7 @@ upload, in order, `marketing/store/out/01-blob-camera.png` and `marketing/store/
 
 **App Review notes**
 
-> Blob Camera is a menu bar app with no Dock icon. On launch it shows the camera bubble in the middle of the screen (macOS asks for the camera first). Hover the bubble for its controls. Clicking the camera icon in the menu bar shows or hides the bubble; right-clicking it opens a menu with the same options. There are no in-app purchases: the effects button on the bubble cycles through them. This version renames Dots & Clouds and keeps only its camera.
+> Blob Camera is a menu bar app with no Dock icon. On launch it shows the camera bubble in the middle of the screen (macOS asks for the camera first). Hover the bubble for its controls. Clicking the blob icon in the menu bar shows or hides the bubble; right-clicking it opens a menu with the same options. There are no in-app purchases: the effects button on the bubble cycles through them. This version renames Dots & Clouds and keeps only its camera.
 
 ## In-app purchase `app.dots.Dots.pro` (Dots Pro)
 
