@@ -1,7 +1,8 @@
 import AppKit
 
-/// The menu bar icon: show or hide the bubble, its size, shape, effect, camera and microphone,
-/// About and Quit.
+/// The menu bar icon. A click shows the bubble right away (or hides it); a right-click or
+/// Control-click opens the menu: show or hide, size, shape, effect, camera and microphone, About
+/// and Quit.
 @MainActor
 final class StatusMenuController: NSObject, NSMenuDelegate {
     private let coordinator: AppCoordinator
@@ -13,10 +14,27 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     init(coordinator: AppCoordinator) {
         self.coordinator = coordinator
         super.init()
-        item.button?.image = Self.icon
-        item.button?.toolTip = "Blob Camera"
         menu.delegate = self
+        guard let button = item.button else { return }
+        button.image = Self.icon
+        button.toolTip = "Blob Camera: click to show or hide, right-click for options"
+        button.target = self
+        button.action = #selector(clicked)
+        button.sendAction(on: [.leftMouseUp, .rightMouseUp])
+    }
+
+    /// No menu set on the item, so a plain click reaches here; the menu is attached only for the
+    /// moment it opens, so the next click toggles the camera again.
+    @objc private func clicked() {
+        let event = NSApp.currentEvent
+        let wantsMenu = event?.type == .rightMouseUp || event?.modifierFlags.contains(.control) == true
+        guard wantsMenu else {
+            camera.toggle()
+            return
+        }
         item.menu = menu
+        item.button?.performClick(nil)
+        item.menu = nil
     }
 
     nonisolated func menuNeedsUpdate(_ menu: NSMenu) {

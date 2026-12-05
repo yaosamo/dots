@@ -44,7 +44,7 @@ build 4. Everything below replaces what 1.1 has. Character counts are against Ap
 > Dots & Clouds is now Blob Camera. The camera was the dot everyone used, so it's the whole app now.
 >
 > • Open it and your camera floats in the middle of the screen as a big blob.
-> • The menu bar icon has the bubble's size, shape, effect, camera and microphone.
+> • Click the menu bar icon to show the camera; right-click it for size, shape, effect, camera and microphone.
 > • ⌃⇧1 still shows and hides it.
 > • Everything is free now, the electric, fire, rainbow and cloud effects included.
 > • Tasks, the pen, the timer, the clipboard and screenshots are retired.
@@ -60,7 +60,7 @@ upload, in order, `marketing/store/out/01-blob-camera.png` and `marketing/store/
 
 **App Review notes**
 
-> Blob Camera is a menu bar app with no Dock icon. On launch it shows the camera bubble in the middle of the screen (macOS asks for the camera first). Hover the bubble for its controls; the blob icon in the menu bar has the same options. There are no in-app purchases: the effects button on the bubble cycles through them. This version renames Dots & Clouds and keeps only its camera.
+> Blob Camera is a menu bar app with no Dock icon. On launch it shows the camera bubble in the middle of the screen (macOS asks for the camera first). Hover the bubble for its controls. Clicking the camera icon in the menu bar shows or hides the bubble; right-clicking it opens a menu with the same options. There are no in-app purchases: the effects button on the bubble cycles through them. This version renames Dots & Clouds and keeps only its camera.
 
 ## In-app purchase `app.dots.Dots.pro` (Dots Pro)
 
