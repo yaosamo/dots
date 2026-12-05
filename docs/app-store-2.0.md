@@ -32,11 +32,12 @@ build 4. Everything below replaces what 1.1 has. Character counts are against Ap
 > • Any camera: built-in, USB, virtual ones like OBS or Camo, your iPhone's Continuity Camera and Desk View.
 > • Pick a microphone and the bubble's edge glows green as you speak.
 > • ⌃⇧1 shows and hides it from any app. It lives in the menu bar, not the Dock.
-> • Blob Camera Pro, one purchase: electric, fire, rainbow and cloud around your bubble.
+> • Electric, fire, rainbow or a cloud around your bubble.
+> • Free, with no in-app purchases.
 >
 > Nothing is recorded and nothing leaves your Mac. No accounts, no tracking.
 >
-> Blob Camera was Dots & Clouds. If you bought Dots Pro, you have Blob Camera Pro.
+> Blob Camera was Dots & Clouds.
 
 **What's New in This Version**
 
@@ -45,7 +46,7 @@ build 4. Everything below replaces what 1.1 has. Character counts are against Ap
 > • Open it and your camera floats in the middle of the screen as a big blob.
 > • The menu bar icon has the bubble's size, shape, effect, camera and microphone.
 > • ⌃⇧1 still shows and hides it.
-> • Dots Pro is now Blob Camera Pro: the electric, fire, rainbow and cloud effects. If you bought it, you keep it.
+> • Everything is free now, the electric, fire, rainbow and cloud effects included.
 > • Tasks, the pen, the timer, the clipboard and screenshots are retired.
 
 **URLs:** Support `https://dots.yaosamo.com/support` · Marketing `https://dots.yaosamo.com` ·
@@ -59,15 +60,10 @@ upload, in order, `marketing/store/out/01-blob-camera.png` and `marketing/store/
 
 **App Review notes**
 
-> Blob Camera is a menu bar app with no Dock icon. On launch it shows the camera bubble in the middle of the screen (macOS asks for the camera first). Hover the bubble for its controls; the blob icon in the menu bar has the same options. The in-app purchase (Blob Camera Pro) unlocks the effects: click the sparkles button with the lock on the bubble, or Unlock Blob Camera Pro… in the menu bar menu. This version renames Dots & Clouds and keeps only its camera.
+> Blob Camera is a menu bar app with no Dock icon. On launch it shows the camera bubble in the middle of the screen (macOS asks for the camera first). Hover the bubble for its controls; the blob icon in the menu bar has the same options. There are no in-app purchases: the effects button on the bubble cycles through them. This version renames Dots & Clouds and keeps only its camera.
 
-## In-app purchase `app.dots.Dots.pro`
+## In-app purchase `app.dots.Dots.pro` (Dots Pro)
 
-| Field | Value |
-|---|---|
-| Reference name | Blob Camera Pro |
-| Display name (15/30) | Blob Camera Pro |
-| Description (53/55) | Electric, fire, rainbow and cloud around your bubble. |
-| Price | unchanged ($9.99): your call, now that it unlocks only the effects |
-
-Submit the purchase's new metadata with version 2.0.
+2.0 no longer sells it: everything is free. In App Store Connect › the in-app purchase › Availability,
+**remove it from sale** (don't delete it, so past buyers' receipts stay valid), and don't attach it to
+version 2.0. The App Store page then shows the app as Free with no in-app purchases.

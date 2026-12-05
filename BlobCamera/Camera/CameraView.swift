@@ -4,7 +4,6 @@ import SwiftUI
 /// SwiftUI only draws the hover controls; the bubble itself is a Core Animation layer tree.
 struct CameraView: View {
     @ObservedObject var model: CameraModel
-    @ObservedObject private var pro = ProStore.shared
     let bubble: CameraBubbleView
 
     @State private var isHovering = false
@@ -68,8 +67,7 @@ struct CameraView: View {
         .environment(\.colorScheme, .dark)
     }
 
-    /// Effects are Blob Camera Pro. The choice is kept without it, so it comes back with a restore.
-    private var effect: CameraModel.Effect { pro.isPro ? model.effect : .none }
+    private var effect: CameraModel.Effect { model.effect }
 
     private var bubbleRect: CGRect {
         let window = CameraModel.windowSize
@@ -90,14 +88,8 @@ struct CameraView: View {
                 help: model.shape.next.title,
                 action: model.toggleShape
             )
-            if pro.isPro {
-                ControlButton(symbol: model.effect.symbol, help: model.effect.help) {
-                    withAnimation(.easeOut(duration: 0.2)) { model.stepEffect() }
-                }
-            } else {
-                ControlButton(symbol: "sparkles", help: "Effects (Blob Camera Pro)", isLocked: true) {
-                    UnlockController.shared.show()
-                }
+            ControlButton(symbol: model.effect.symbol, help: model.effect.help) {
+                withAnimation(.easeOut(duration: 0.2)) { model.stepEffect() }
             }
             ControlButton(symbol: "web.camera", help: "Camera and microphone") {
                 // After the click finishes, so the menu doesn't open inside the button's action.
@@ -141,7 +133,6 @@ private struct IntroHint: View {
 private struct ControlButton: View {
     let symbol: String
     let help: String
-    var isLocked = false
     let action: () -> Void
 
     var body: some View {
@@ -152,13 +143,6 @@ private struct ControlButton: View {
                 // doesn't linger at the old spot while the panel moves.
                 .contentTransition(.identity)
                 .frame(width: 24, height: 24)
-                .overlay(alignment: .bottomTrailing) {
-                    if isLocked {
-                        Image(systemName: "lock.fill")
-                            .font(.system(size: 7, weight: .bold))
-                            .offset(x: -2, y: -2)
-                    }
-                }
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)

@@ -5,8 +5,6 @@ import SwiftUI
 enum PanelLevel {
     private static let base = NSWindow.Level.statusBar.rawValue
     static let camera = NSWindow.Level(rawValue: base + 3)
-    /// The Pro card opens from the bubble, so it sits over it.
-    static let unlock = NSWindow.Level(rawValue: base + 6)
 }
 
 /// Borderless, transparent, non-activating panel that follows the user across Spaces.

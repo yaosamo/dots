@@ -17,24 +17,14 @@ built-in one stands in until it's back. With a microphone picked, the bubble's e
 you speak. Nothing is recorded.
 
 **⌃⇧1** shows and hides the bubble from any app. The menu bar icon (a blob) has **Show/Hide
-Camera**, **Size**, **Shape**, **Effect**, **Camera and Microphone**, Pro, **About** and **Quit**;
+Camera**, **Size**, **Shape**, **Effect**, **Camera and Microphone**, **About** and **Quit**;
 picking a size, shape or effect there shows the bubble.
 
-## Blob Camera Pro
+## Free
 
-One non-consumable in-app purchase unlocks the **effects**: electric, fire, rainbow and cloud. The
-product ID is still `app.dots.Dots.pro` and the bundle ID `app.dots.Dots`, so Blob Camera updates
-Dots & Clouds in place and anyone who bought Dots Pro has it.
-
-The locked effect button opens the Pro card (`Pro/UnlockPanel.swift`); so does **Unlock Blob Camera
-Pro…** in the menu. `Pro/ProStore.swift` checks StoreKit 2 entitlements at launch and on every
-transaction update (refunds turn Pro off live) and caches the result so the app opens unlocked. A
-chosen effect is kept without Pro and comes back with a restore.
-
-To test purchases locally, pick `BlobCamera.storekit` in the scheme's Run › Options › StoreKit
-Configuration, then use Xcode's Debug › StoreKit › Manage Transactions to refund or delete. Debug
-builds also have **Pretend Pro (Debug)** in the menu. To see the first launch again, run with the
-argument `-blob.hasLaunched NO`.
+Blob Camera is free, with no in-app purchase: the effects that were Dots Pro are for everyone. The
+bundle ID is still `app.dots.Dots`, so it updates Dots & Clouds in place. To see the first launch
+again, run with the argument `-blob.hasLaunched NO`.
 
 ## Debug logs
 
@@ -62,7 +52,6 @@ BlobCamera/
   App/     BlobCameraApp, AppCoordinator (launch, ⌃⇧1), StatusMenu (menu bar), FloatingPanel, HotKeys, Log
   Camera/  CameraSession (AVCaptureSession), CameraController (model + panel), CameraView (the
            Core Animation bubble and SwiftUI controls), BlobOutline, HeadTracker, RimEffect
-  Pro/     ProStore (StoreKit), UnlockPanel (the Pro card), Previews/camera-effects.mp4
   Shaders/ RimShaders (electric, rainbow), CameraShaders (fire, cloud), Noise, ShaderTuning
 ```
 

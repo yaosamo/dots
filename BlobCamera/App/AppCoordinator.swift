@@ -15,7 +15,6 @@ final class AppCoordinator {
     private var statusMenu: StatusMenuController?
 
     func start() {
-        ProStore.shared.start()
         camera = CameraController()
         statusMenu = StatusMenuController(coordinator: self)
         HotKeyCenter.shared.register(keyCode: Self.shortcutKeyCode, label: Self.shortcutLabel) { [weak self] in

@@ -1,7 +1,7 @@
 import AppKit
 
 /// The menu bar icon: show or hide the bubble, its size, shape, effect, camera and microphone,
-/// Blob Camera Pro, About and Quit.
+/// About and Quit.
 @MainActor
 final class StatusMenuController: NSObject, NSMenuDelegate {
     private let coordinator: AppCoordinator
@@ -26,7 +26,6 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private func rebuild(_ menu: NSMenu) {
         menu.removeAllItems()
         let model = camera.model
-        let isPro = ProStore.shared.isPro
 
         let toggle = MenuAction(camera.isVisible ? "Hide Camera" : "Show Camera", key: AppCoordinator.shortcutKey) {
             [weak self] in self?.camera.toggle()
@@ -47,15 +46,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             }
         }))
         menu.addItem(submenu("Effect", items: CameraModel.Effect.allCases.map { effect in
-            let isLocked = effect.isPro && !isPro
-            let action = MenuAction(effect.title, isOn: isPro ? model.effect == effect : effect == .none) { [weak self] in
-                if isLocked {
-                    UnlockController.shared.show()
-                } else {
-                    self?.showing { $0.model.select(effect) }
-                }
+            let action = MenuAction(effect.title, isOn: model.effect == effect) { [weak self] in
+                self?.showing { $0.model.select(effect) }
             }
-            action.image = NSImage(systemSymbolName: isLocked ? "lock.fill" : effect.symbol, accessibilityDescription: nil)
+            action.image = NSImage(systemSymbolName: effect.symbol, accessibilityDescription: nil)
             return action
         }))
         let devices = NSMenu()
@@ -63,21 +57,6 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         let deviceItem = NSMenuItem(title: "Camera and Microphone", action: nil, keyEquivalent: "")
         deviceItem.submenu = devices
         menu.addItem(deviceItem)
-        menu.addItem(.separator())
-
-        if isPro {
-            let pro = NSMenuItem(title: "Blob Camera Pro", action: nil, keyEquivalent: "")
-            pro.state = .on
-            pro.isEnabled = false
-            menu.addItem(pro)
-        } else {
-            menu.addItem(MenuAction("Unlock Blob Camera Pro…") { UnlockController.shared.show() })
-        }
-        #if DEBUG
-        menu.addItem(MenuAction("Pretend Pro (Debug)", isOn: isPro) {
-            ProStore.shared.debugOverride = !ProStore.shared.isPro
-        })
-        #endif
         menu.addItem(.separator())
 
         menu.addItem(MenuAction("About Blob Camera") { [weak self] in self?.showAbout() })

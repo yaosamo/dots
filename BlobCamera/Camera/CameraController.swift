@@ -66,9 +66,6 @@ final class CameraModel: ObservableObject {
 
         var help: String { "Effect: \(title.lowercased())" }
 
-        /// Every effect but none is Blob Camera Pro.
-        var isPro: Bool { self != .none }
-
         var next: Effect {
             let all = Effect.allCases
             return all[(all.firstIndex(of: self)! + 1) % all.count]

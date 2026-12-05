@@ -8,7 +8,6 @@
 
 /* Begin PBXFileReference section */
 		D0750000000000000000A001 /* Blob Camera.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Blob Camera.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		D0750000000000000000A0F1 /* BlobCamera.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = BlobCamera.storekit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -34,7 +33,6 @@
 			isa = PBXGroup;
 			children = (
 				D0750000000000000000A002 /* BlobCamera */,
-				D0750000000000000000A0F1 /* BlobCamera.storekit */,
 				D0750000000000000000A005 /* Products */,
 			);
 			sourceTree = "<group>";
