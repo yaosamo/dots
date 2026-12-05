@@ -143,7 +143,7 @@ kbd {
 .dot[aria-pressed="true"] .glyph { filter: brightness(0) invert(1); }
 @keyframes emerge { from { opacity: 0; transform: scale(0.8); filter: blur(18px); } }
 
-.down { display: block; width: 48px; margin: clamp(28px, 4vw, 44px) auto 0; animation: appear 0.6s ease-out both 2.4s; }
+.down { display: block; width: 48px; margin: clamp(28px, 4vw, 44px) auto 0; animation: appear 0.6s ease-out both 0.8s; }
 .electric { display: block; width: 48px; height: 104px; }
 
 /* Each dot's card, right above it. */
@@ -230,6 +230,7 @@ a.cta[href]:hover { transform: scale(1.03); }
 .pause[aria-pressed="true"]::after { content: ""; margin-left: 2px; border-left: 9px solid currentColor; border-block: 6px solid transparent; }
 .features h3 { margin: 0; padding: 0 8px; font-size: var(--step-1); font-weight: 500; display: flex; align-items: center; gap: 10px; }
 .features p { margin: 0; padding: 0 8px; color: var(--ink-soft); font-size: var(--step-1); font-weight: 300; }
+.features .facts { margin: 14px 0 0; padding: 0 8px; list-style: none; display: grid; gap: 8px; color: var(--ink-soft); font-size: var(--step-0); font-weight: 300; }
 @media (max-width: 520px) {
   .features { gap: 80px; }
   .stage-card { padding: 56px 14px 60px; border-radius: 24px; }
