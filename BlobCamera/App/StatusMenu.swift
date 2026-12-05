@@ -94,19 +94,31 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         NSApp.orderFrontStandardAboutPanel(options: [.applicationName: "Blob Camera", .credits: credits])
     }
 
-    /// A blob, the bubble's own outline frozen mid-wobble, drawn as a template so it follows the
-    /// menu bar's appearance.
+    /// A video camera whose body is a blob (the bubble's own outline, frozen mid-wobble), with the
+    /// lens fin on the right, like the system's video icon. A template, so it follows the menu bar's
+    /// appearance.
     private static let icon: NSImage = {
         let image = NSImage(size: NSSize(width: 18, height: 16), flipped: false) { rect in
-            let side: CGFloat = 14
-            let blob = BlobOutline.path(size: CGSize(width: side, height: side), cornerRadius: side / 2,
-                                        amount: 1.6, time: 1.2)
-            var shift = CGAffineTransform(translationX: (rect.width - side) / 2, y: (rect.height - side) / 2)
-            guard let context = NSGraphicsContext.current?.cgContext,
-                  let path = blob.copy(using: &shift) else { return false }
-            context.addPath(path)
+            guard let context = NSGraphicsContext.current?.cgContext else { return false }
+            let body = CGSize(width: 12, height: 11)
+            let blob = BlobOutline.path(size: body, cornerRadius: body.height / 2, amount: 1.3, time: 1.2)
+            var shift = CGAffineTransform(translationX: 0.5, y: (rect.height - body.height) / 2)
+            guard let path = blob.copy(using: &shift) else { return false }
             context.setFillColor(NSColor.black.cgColor)
+            context.setStrokeColor(NSColor.black.cgColor)
+            context.addPath(path)
             context.fillPath()
+            // The fin: a small trapezoid, wider away from the body, its corners rounded by the stroke.
+            let fin = CGMutablePath()
+            fin.move(to: CGPoint(x: 13.6, y: 6.6))
+            fin.addLine(to: CGPoint(x: 16.8, y: 4.6))
+            fin.addLine(to: CGPoint(x: 16.8, y: 11.4))
+            fin.addLine(to: CGPoint(x: 13.6, y: 9.4))
+            fin.closeSubpath()
+            context.addPath(fin)
+            context.setLineWidth(1.2)
+            context.setLineJoin(.round)
+            context.drawPath(using: .fillStroke)
             return true
         }
         image.isTemplate = true

@@ -16,7 +16,7 @@ microphone, or none), close. The camera and microphone are remembered; unplug th
 built-in one stands in until it's back. With a microphone picked, the bubble's edge glows green as
 you speak. Nothing is recorded.
 
-**⌃⇧1** shows and hides the bubble from any app. The menu bar icon (a blob) has **Show/Hide
+**⌃⇧1** shows and hides the bubble from any app. The menu bar icon (a video camera whose body is a blob) has **Show/Hide
 Camera**, **Size**, **Shape**, **Effect**, **Camera and Microphone**, **About** and **Quit**;
 picking a size, shape or effect there shows the bubble.
 
