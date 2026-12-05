@@ -1,4 +1,4 @@
-// Value noise shared by the Dots shaders.
+// Value noise shared by the bubble's shaders.
 #pragma once
 #include <metal_stdlib>
 using namespace metal;
