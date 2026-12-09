@@ -8,7 +8,7 @@ build 4. Everything below replaces what 1.1 has. Character counts are against Ap
 | Field | Value |
 |---|---|
 | Name (11/30) | Blob Camera |
-| Subtitle (28/30) | Floating webcam for your Mac |
+| Subtitle (16/30) | Selfie in a blob |
 | Primary category | Photo & Video (was Productivity) |
 | Secondary category | Productivity |
 
