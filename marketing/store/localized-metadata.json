@@ -1,0 +1,114 @@
+{
+  "zh-Hans": {
+    "name": "Blob Camera",
+    "subtitle": "把自拍装进一团泡泡",
+    "description": "你的摄像头画面，装进一团漂浮在屏幕上的泡泡里。\n\n打开 Blob Camera，摄像头画面就会以一团圆润、会晃动的大泡泡出现在屏幕中央，悬浮在所有 App 之上。把它拖到任意位置：通话时放在幻灯片旁边，录屏时放在角落，或者叠在演示内容上。\n\n• 泡泡、圆形或竖向矩形，三种大小可选。泡泡会朝你的头部倾斜，挥手时还会朝你的手靠拢。\n• 支持任何摄像头：内置、USB、OBS 或 Camo 等虚拟摄像头，以及 iPhone 的连续互通相机和桌上视角。\n• 选择一个麦克风，你说话时泡泡边缘会亮起绿光。\n• 在任意 App 中按 ⌃⇧1 即可显示或隐藏。它住在菜单栏里，不占用程序坞。\n• 电光、火焰、彩虹或云朵，环绕在你的泡泡周围。\n• 免费，无 App 内购买。\n\n不录制任何内容，所有数据都不会离开你的 Mac。无需账户，没有追踪。\n\nBlob Camera 的前身是 Dots & Clouds。",
+    "keywords": "网络摄像头,悬浮,画中画,自拍,镜子,录屏,演示,视频通话,会议,直播",
+    "promotionalText": "打开它，你的摄像头画面就会以一团圆润、会晃动的大泡泡悬浮在屏幕中央。可拖到任意 App 之上，适合通话、演示和录屏。",
+    "whatsNew": "细节改进。"
+  },
+  "ja": {
+    "name": "Blob Camera",
+    "subtitle": "まるいバブルでセルフィー",
+    "description": "あなたのカメラを、画面に浮かぶバブルに。\n\nBlob Camera を開くと、カメラ映像が大きくぷるぷるしたバブルになって画面の中央に現れ、すべての App の上に表示されます。好きな場所へドラッグできます。通話中はスライドの横に、画面収録では隅に、デモの上にも置けます。\n\n• バブル、円、縦長の長方形の3種類の形と3つのサイズ。バブルは頭の方へ、手を振るとその手の方へ傾きます。\n• どんなカメラにも対応：内蔵カメラ、USB カメラ、OBS や Camo などの仮想カメラ、iPhone の連係カメラとデスクビュー。\n• マイクを選ぶと、話すたびにバブルの縁が緑に光ります。\n• ⌃⇧1 でどの App からでも表示／非表示。Dock ではなくメニューバーに常駐します。\n• 電撃、炎、虹、雲のエフェクトでバブルを演出。\n• 無料、App 内課金なし。\n\n録画も録音もせず、データが Mac の外に出ることはありません。アカウント不要、トラッキングなし。\n\nBlob Camera の前身は Dots & Clouds です。",
+    "keywords": "ウェブカメラ,ワイプ,自撮り,鏡,画面収録,プレゼン,ビデオ通話,配信",
+    "promotionalText": "開くだけで、カメラ映像が大きくぷるぷるしたバブルになって画面中央に浮かびます。どの App の上にもドラッグでき、通話・デモ・画面収録に最適。",
+    "whatsNew": "細かな改善を行いました。"
+  },
+  "ru": {
+    "name": "Blob Camera",
+    "subtitle": "Селфи в пузыре",
+    "description": "Ваша камера — в пузыре, который парит на экране.\n\nОткройте Blob Camera, и изображение с камеры появится в центре экрана большим упругим пузырём поверх всех приложений. Перетащите его куда угодно: рядом со слайдами во время звонка, в угол записи экрана или поверх демо.\n\n• Пузырь, круг или вертикальный прямоугольник, в трёх размерах. Пузырь тянется к вашей голове — или к руке, когда вы машете.\n• Любая камера: встроенная, USB, виртуальные вроде OBS или Camo, «Камера Continuity» и «Вид рабочего стола» вашего iPhone.\n• Выберите микрофон — и край пузыря светится зелёным, когда вы говорите.\n• ⌃⇧1 показывает и скрывает его из любого приложения. Живёт в строке меню, а не в Dock.\n• Молния, огонь, радуга или облако вокруг пузыря.\n• Бесплатно, без встроенных покупок.\n\nНичего не записывается, и ничего не покидает ваш Mac. Без аккаунтов и слежки.\n\nРаньше Blob Camera называлась Dots & Clouds.",
+    "keywords": "вебкамера,селфи,зеркало,запись экрана,видеочат,стрим",
+    "promotionalText": "Откройте — и камера появится в центре экрана большим упругим пузырём. Перетащите его поверх любого приложения: для звонков, демо и записи экрана.",
+    "whatsNew": "Небольшие улучшения."
+  },
+  "pl": {
+    "name": "Blob Camera",
+    "subtitle": "Selfie w bańce",
+    "description": "Twoja kamera w bańce, która unosi się na ekranie.\n\nOtwórz Blob Camera, a obraz z kamery pojawi się na środku ekranu jako duża, falująca bańka, nad wszystkimi aplikacjami. Przeciągnij ją, gdzie chcesz: obok slajdów podczas rozmowy, w róg nagrania ekranu albo nad prezentację.\n\n• Bańka, koło lub pionowy prostokąt, w trzech rozmiarach. Bańka przechyla się w stronę głowy, a gdy machasz — w stronę dłoni.\n• Dowolna kamera: wbudowana, USB, wirtualna jak OBS czy Camo, a także Kamera Continuity i Widok biurka z iPhone’a.\n• Wybierz mikrofon, a krawędź bańki zaświeci na zielono, gdy mówisz.\n• ⌃⇧1 pokazuje i ukrywa ją z każdej aplikacji. Mieszka na pasku menu, nie w Docku.\n• Błyskawica, ogień, tęcza lub chmura wokół bańki.\n• Za darmo, bez zakupów w aplikacji.\n\nNic nie jest nagrywane i nic nie opuszcza Twojego Maca. Bez kont i bez śledzenia.\n\nBlob Camera wcześniej nazywała się Dots & Clouds.",
+    "keywords": "kamerka,kamera,nakładka,bańka,selfie,lustro,nagrywanie ekranu,prezentacja,wideorozmowa,stream",
+    "promotionalText": "Otwórz ją, a kamera pojawi się na środku ekranu jako duża, falująca bańka. Przeciągnij ją nad dowolną aplikację — do rozmów, prezentacji i nagrań.",
+    "whatsNew": "Drobne usprawnienia."
+  },
+  "es-ES": {
+    "name": "Blob Camera",
+    "subtitle": "Tu selfi en una burbuja",
+    "description": "Tu cámara, en una burbuja que flota en la pantalla.\n\nAbre Blob Camera y tu cámara aparecerá en el centro de la pantalla como una burbuja grande y blandita, por encima de todas las apps. Arrástrala a donde quieras: junto a tus diapositivas en una videollamada, en una esquina de una grabación de pantalla o sobre una demo.\n\n• Burbuja, círculo o rectángulo vertical, en tres tamaños. La burbuja se inclina hacia tu cabeza, o hacia tu mano cuando saludas.\n• Cualquier cámara: integrada, USB, virtuales como OBS o Camo, y la Cámara de Continuidad y la Vista de Escritorio de tu iPhone.\n• Elige un micrófono y el borde de la burbuja brillará en verde cuando hables.\n• ⌃⇧1 la muestra y la oculta desde cualquier app. Vive en la barra de menús, no en el Dock.\n• Electricidad, fuego, arcoíris o una nube alrededor de tu burbuja.\n• Gratis y sin compras dentro de la app.\n\nNo se graba nada y nada sale de tu Mac. Sin cuentas ni rastreo.\n\nBlob Camera antes se llamaba Dots & Clouds.",
+    "keywords": "webcam,cámara,superposición,burbuja,selfi,espejo,grabar pantalla,presentación,videollamada",
+    "promotionalText": "Ábrela y tu cámara flotará en el centro de la pantalla como una burbuja grande y blandita. Arrástrala sobre cualquier app para llamadas, demos y grabaciones.",
+    "whatsNew": "Pequeñas mejoras."
+  },
+  "it": {
+    "name": "Blob Camera",
+    "subtitle": "Il tuo selfie in una bolla",
+    "description": "La tua videocamera, in una bolla che fluttua sullo schermo.\n\nApri Blob Camera e la videocamera appare al centro dello schermo come una grande bolla morbida, sopra tutte le app. Trascinala ovunque: accanto alle slide durante una chiamata, nell’angolo di una registrazione dello schermo o sopra una demo.\n\n• Bolla, cerchio o rettangolo verticale, in tre dimensioni. La bolla si inclina verso la tua testa, o verso la mano quando saluti.\n• Qualsiasi videocamera: integrata, USB, virtuale come OBS o Camo, la fotocamera Continuity e Vista Scrivania del tuo iPhone.\n• Scegli un microfono e il bordo della bolla si illumina di verde quando parli.\n• ⌃⇧1 la mostra e la nasconde da qualsiasi app. Vive nella barra dei menu, non nel Dock.\n• Elettricità, fuoco, arcobaleno o una nuvola intorno alla bolla.\n• Gratis, senza acquisti in-app.\n\nNon viene registrato nulla e nulla lascia il tuo Mac. Nessun account, nessun tracciamento.\n\nBlob Camera prima si chiamava Dots & Clouds.",
+    "keywords": "webcam,videocamera,overlay,bolla,selfie,specchio,registrazione schermo,presentazione,videochiamata",
+    "promotionalText": "Aprila e la videocamera fluttua al centro dello schermo come una grande bolla morbida. Trascinala sopra qualsiasi app per chiamate, demo e registrazioni.",
+    "whatsNew": "Piccoli miglioramenti."
+  },
+  "fr-FR": {
+    "name": "Blob Camera",
+    "subtitle": "Votre selfie dans une bulle",
+    "description": "Votre caméra, dans une bulle qui flotte sur l’écran.\n\nOuvrez Blob Camera et votre caméra apparaît au centre de l’écran sous la forme d’une grande bulle toute molle, au-dessus de toutes les apps. Déplacez-la où vous voulez : à côté de vos diapos pendant un appel, dans un coin d’un enregistrement d’écran ou par-dessus une démo.\n\n• Bulle, cercle ou rectangle vertical, en trois tailles. La bulle se penche vers votre tête, ou vers votre main quand vous faites coucou.\n• N’importe quelle caméra : intégrée, USB, virtuelle comme OBS ou Camo, la caméra de continuité et la Vue du bureau de votre iPhone.\n• Choisissez un micro et le bord de la bulle s’illumine en vert quand vous parlez.\n• ⌃⇧1 l’affiche et la masque depuis n’importe quelle app. Elle vit dans la barre des menus, pas dans le Dock.\n• Électricité, feu, arc-en-ciel ou nuage autour de votre bulle.\n• Gratuite, sans achats intégrés.\n\nRien n’est enregistré et rien ne quitte votre Mac. Pas de compte, pas de pistage.\n\nBlob Camera s’appelait auparavant Dots & Clouds.",
+    "keywords": "webcam,caméra,incrustation,bulle,selfie,miroir,enregistrer écran,présentation,visio,appel vidéo",
+    "promotionalText": "Ouvrez-la et votre caméra flotte au centre de l’écran dans une grande bulle toute molle. Placez-la au-dessus de n’importe quelle app pour vos appels et démos.",
+    "whatsNew": "Petites améliorations."
+  },
+  "uk": {
+    "name": "Blob Camera",
+    "subtitle": "Селфі в бульбашці",
+    "description": "Ваша камера — у бульбашці, що плаває на екрані.\n\nВідкрийте Blob Camera, і зображення з камери з’явиться в центрі екрана великою пружною бульбашкою поверх усіх програм. Перетягніть її куди завгодно: поруч зі слайдами під час дзвінка, у кут запису екрана чи поверх демо.\n\n• Бульбашка, коло або вертикальний прямокутник, у трьох розмірах. Бульбашка тягнеться до вашої голови — або до руки, коли ви махаєте.\n• Будь-яка камера: вбудована, USB, віртуальні на кшталт OBS чи Camo, «Камера Continuity» та «Вигляд столу» вашого iPhone.\n• Оберіть мікрофон — і край бульбашки світиться зеленим, коли ви говорите.\n• ⌃⇧1 показує й ховає її з будь-якої програми. Живе в смузі меню, а не в Dock.\n• Блискавка, вогонь, веселка чи хмара довкола бульбашки.\n• Безкоштовно, без вбудованих покупок.\n\nНічого не записується, і ніщо не залишає ваш Mac. Без акаунтів і стеження.\n\nРаніше Blob Camera називалася Dots & Clouds.",
+    "keywords": "вебкамера,селфі,дзеркало,запис екрана,відеочат,стрим",
+    "promotionalText": "Відкрийте — і камера з’явиться в центрі екрана великою пружною бульбашкою. Перетягніть її поверх будь-якої програми: для дзвінків, демо й запису екрана.",
+    "whatsNew": "Невеликі покращення."
+  },
+  "vi": {
+    "name": "Blob Camera",
+    "subtitle": "Selfie trong bong bóng",
+    "description": "Camera của bạn, trong một bong bóng nổi trên màn hình.\n\nMở Blob Camera và hình ảnh camera sẽ xuất hiện ở giữa màn hình thành một bong bóng lớn, mềm mại, nằm trên mọi ứng dụng. Kéo nó đến bất cứ đâu: cạnh slide khi gọi video, ở góc khi quay màn hình, hoặc trên bản demo.\n\n• Bong bóng, hình tròn hoặc hình chữ nhật dọc, với ba kích thước. Bong bóng nghiêng theo đầu bạn, hoặc theo tay khi bạn vẫy.\n• Mọi loại camera: tích hợp, USB, camera ảo như OBS hay Camo, Camera liên tục và Chế độ xem bàn của iPhone.\n• Chọn micrô và viền bong bóng sẽ sáng xanh khi bạn nói.\n• ⌃⇧1 để hiện và ẩn từ bất kỳ ứng dụng nào. Ứng dụng nằm trên thanh menu, không chiếm Dock.\n• Hiệu ứng điện, lửa, cầu vồng hoặc mây quanh bong bóng.\n• Miễn phí, không mua hàng trong ứng dụng.\n\nKhông ghi lại gì và không có gì rời khỏi máy Mac của bạn. Không tài khoản, không theo dõi.\n\nBlob Camera trước đây có tên Dots & Clouds.",
+    "keywords": "webcam,camera,lớp phủ,bong bóng,selfie,gương,quay màn hình,thuyết trình,gọi video",
+    "promotionalText": "Mở ra là camera của bạn nổi giữa màn hình thành một bong bóng lớn, mềm mại. Kéo lên trên mọi ứng dụng khi gọi video, demo hay quay màn hình.",
+    "whatsNew": "Cải tiến nhỏ."
+  },
+  "de-DE": {
+    "name": "Blob Camera",
+    "subtitle": "Selfie in einer Blase",
+    "description": "Deine Kamera in einer Blase, die über deinem Bildschirm schwebt.\n\nÖffne Blob Camera und deine Kamera erscheint als große, wabbelige Blase mitten auf dem Bildschirm, über allen Apps. Zieh sie, wohin du willst: neben deine Folien im Videocall, in die Ecke einer Bildschirmaufnahme oder über eine Demo.\n\n• Blase, Kreis oder Hochformat, in drei Größen. Die Blase neigt sich zu deinem Kopf – oder zu deiner Hand, wenn du winkst.\n• Jede Kamera: eingebaut, USB, virtuelle wie OBS oder Camo, die Integrationskamera und Schreibtischansicht deines iPhone.\n• Wähle ein Mikrofon und der Rand der Blase leuchtet grün, wenn du sprichst.\n• ⌃⇧1 blendet sie in jeder App ein und aus. Sie wohnt in der Menüleiste, nicht im Dock.\n• Elektrisch, Feuer, Regenbogen oder eine Wolke rund um deine Blase.\n• Kostenlos, ohne In-App-Käufe.\n\nNichts wird aufgenommen und nichts verlässt deinen Mac. Keine Accounts, kein Tracking.\n\nBlob Camera hieß früher Dots & Clouds.",
+    "keywords": "Webcam,Kamera,Overlay,Blase,Selfie,Spiegel,Bildschirmaufnahme,Präsentation,Videocall,Stream,Kreis",
+    "promotionalText": "Öffnen, und deine Kamera schwebt als große, wabbelige Blase mitten auf dem Bildschirm. Zieh sie über jede App – für Calls, Demos und Aufnahmen.",
+    "whatsNew": "Kleine Verbesserungen."
+  },
+  "da": {
+    "name": "Blob Camera",
+    "subtitle": "Selfie i en boble",
+    "description": "Dit kamera i en boble, der svæver på skærmen.\n\nÅbn Blob Camera, og dit kamera dukker op midt på skærmen som en stor, blød boble oven på alle apps. Træk den hvorhen du vil: ved siden af dine slides under et opkald, i hjørnet af en skærmoptagelse eller oven på en demo.\n\n• Boble, cirkel eller stående rektangel i tre størrelser. Boblen læner sig mod dit hoved – eller mod din hånd, når du vinker.\n• Ethvert kamera: indbygget, USB, virtuelle som OBS eller Camo samt din iPhones Kontinuitetskamera og Skrivebordsvisning.\n• Vælg en mikrofon, og boblens kant lyser grønt, når du taler.\n• ⌃⇧1 viser og skjuler den fra enhver app. Den bor i menulinjen, ikke i Dock.\n• Elektrisk, ild, regnbue eller en sky omkring din boble.\n• Gratis og uden køb i appen.\n\nIntet bliver optaget, og intet forlader din Mac. Ingen konti, ingen sporing.\n\nBlob Camera hed tidligere Dots & Clouds.",
+    "keywords": "webcam,kamera,overlay,boble,selfie,spejl,skærmoptagelse,præsentation,videoopkald,møde,stream",
+    "promotionalText": "Åbn den, og dit kamera svæver midt på skærmen som en stor, blød boble. Træk den oven på enhver app til opkald, demoer og skærmoptagelser.",
+    "whatsNew": "Små forbedringer."
+  },
+  "sv": {
+    "name": "Blob Camera",
+    "subtitle": "Selfie i en bubbla",
+    "description": "Din kamera i en bubbla som svävar på skärmen.\n\nÖppna Blob Camera så dyker kameran upp mitt på skärmen som en stor, mjuk bubbla ovanpå alla appar. Dra den vart du vill: bredvid dina bilder under ett samtal, i hörnet av en skärminspelning eller ovanpå en demo.\n\n• Bubbla, cirkel eller stående rektangel i tre storlekar. Bubblan lutar sig mot ditt huvud – eller mot din hand när du vinkar.\n• Vilken kamera som helst: inbyggd, USB, virtuella som OBS eller Camo samt din iPhones Kontinuitetskamera och Skrivbordsvy.\n• Välj en mikrofon så lyser bubblans kant grönt när du pratar.\n• ⌃⇧1 visar och gömmer den från vilken app som helst. Den bor i menyraden, inte i Dock.\n• Elektrisk, eld, regnbåge eller ett moln runt bubblan.\n• Gratis, utan köp i appen.\n\nInget spelas in och inget lämnar din Mac. Inga konton, ingen spårning.\n\nBlob Camera hette tidigare Dots & Clouds.",
+    "keywords": "webbkamera,kamera,overlay,bubbla,selfie,spegel,skärminspelning,presentation,videosamtal,möte",
+    "promotionalText": "Öppna den så svävar kameran mitt på skärmen som en stor, mjuk bubbla. Dra den ovanpå vilken app som helst för samtal, demos och inspelningar.",
+    "whatsNew": "Små förbättringar."
+  },
+  "no": {
+    "name": "Blob Camera",
+    "subtitle": "Selfie i en boble",
+    "description": "Kameraet ditt i en boble som svever på skjermen.\n\nÅpne Blob Camera, så dukker kameraet opp midt på skjermen som en stor, myk boble over alle apper. Dra den hvor du vil: ved siden av lysbildene dine i en samtale, i hjørnet av et skjermopptak eller over en demo.\n\n• Boble, sirkel eller stående rektangel i tre størrelser. Boblen lener seg mot hodet ditt – eller mot hånden når du vinker.\n• Hvilket som helst kamera: innebygd, USB, virtuelle som OBS eller Camo, og iPhonens Kontinuitetskamera og Skrivebordsvisning.\n• Velg en mikrofon, så lyser kanten på boblen grønt når du snakker.\n• ⌃⇧1 viser og skjuler den fra hvilken som helst app. Den bor i menylinjen, ikke i Dock.\n• Elektrisk, ild, regnbue eller en sky rundt boblen.\n• Gratis, uten kjøp i appen.\n\nIngenting blir tatt opp, og ingenting forlater Macen din. Ingen kontoer, ingen sporing.\n\nBlob Camera het tidligere Dots & Clouds.",
+    "keywords": "webkamera,kamera,overlegg,boble,selfie,speil,skjermopptak,presentasjon,videosamtale,møte,strøm",
+    "promotionalText": "Åpne den, så svever kameraet midt på skjermen som en stor, myk boble. Dra den over hvilken som helst app for samtaler, demoer og skjermopptak.",
+    "whatsNew": "Små forbedringer."
+  },
+  "hi": {
+    "name": "Blob Camera",
+    "subtitle": "बबल में आपकी सेल्फ़ी",
+    "description": "आपका कैमरा, स्क्रीन पर तैरते एक बबल में।\n\nBlob Camera खोलें और आपका कैमरा स्क्रीन के बीच में एक बड़े, लचीले बबल की तरह हर ऐप के ऊपर दिखने लगेगा। इसे कहीं भी खींचें: कॉल के दौरान अपनी स्लाइड के पास, स्क्रीन रिकॉर्डिंग के कोने में या किसी डेमो के ऊपर।\n\n• बबल, गोला या खड़ा आयत, तीन साइज़ में। बबल आपके सिर की ओर झुकता है, और हाथ हिलाने पर आपके हाथ की ओर।\n• कोई भी कैमरा: बिल्ट-इन, USB, OBS या Camo जैसे वर्चुअल कैमरे, और आपके iPhone का Continuity Camera और Desk View।\n• माइक्रोफ़ोन चुनें, और बोलते समय बबल का किनारा हरा चमकता है।\n• किसी भी ऐप से ⌃⇧1 दबाकर इसे दिखाएँ या छिपाएँ। यह Dock में नहीं, मेन्यू बार में रहता है।\n• आपके बबल के चारों ओर बिजली, आग, इंद्रधनुष या बादल।\n• मुफ़्त, कोई इन-ऐप खरीदारी नहीं।\n\nकुछ भी रिकॉर्ड नहीं होता और कुछ भी आपके Mac से बाहर नहीं जाता। न अकाउंट, न ट्रैकिंग।\n\nBlob Camera का पुराना नाम Dots & Clouds था।",
+    "keywords": "वेबकैम,webcam,सेल्फ़ी,वीडियो कॉल,मीटिंग,demo",
+    "promotionalText": "खोलते ही आपका कैमरा स्क्रीन के बीच एक बड़े, लचीले बबल में तैरने लगता है। कॉल, डेमो और रिकॉर्डिंग के लिए इसे किसी भी ऐप के ऊपर खींचें।",
+    "whatsNew": "छोटे सुधार।"
+  }
+}
