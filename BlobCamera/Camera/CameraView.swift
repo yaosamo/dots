@@ -80,7 +80,7 @@ struct CameraView: View {
         HStack(spacing: 2) {
             ControlButton(
                 symbol: model.size == .large ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right",
-                help: model.size == .large ? "Make small" : "Make bigger",
+                help: model.size == .large ? String(localized: "Make small") : String(localized: "Make bigger"),
                 action: model.stepSize
             )
             ControlButton(
@@ -91,11 +91,11 @@ struct CameraView: View {
             ControlButton(symbol: model.effect.symbol, help: model.effect.help) {
                 withAnimation(.easeOut(duration: 0.2)) { model.stepEffect() }
             }
-            ControlButton(symbol: "web.camera", help: "Camera and microphone") {
+            ControlButton(symbol: "web.camera", help: String(localized: "Camera and microphone")) {
                 // After the click finishes, so the menu doesn't open inside the button's action.
                 DispatchQueue.main.async { model.showDeviceMenu() }
             }
-            ControlButton(symbol: "xmark", help: "Close") { model.onClose?() }
+            ControlButton(symbol: "xmark", help: String(localized: "Close")) { model.onClose?() }
         }
         .padding(3)
         .background(.ultraThinMaterial, in: Capsule())
@@ -148,6 +148,7 @@ private struct ControlButton: View {
         .buttonStyle(.plain)
         .foregroundStyle(.white)
         .help(help)
+        .accessibilityLabel(Text(help))
     }
 }
 

@@ -17,7 +17,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         menu.delegate = self
         guard let button = item.button else { return }
         button.image = Self.icon
-        button.toolTip = "Blob Camera: click to show or hide, right-click for options"
+        button.toolTip = String(localized: "Blob Camera: click to show or hide, right-click for options")
         button.target = self
         button.action = #selector(clicked)
         button.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -45,7 +45,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         menu.removeAllItems()
         let model = camera.model
 
-        let toggle = MenuAction(camera.isVisible ? "Hide Camera" : "Show Camera", key: AppCoordinator.shortcutKey) {
+        let toggle = MenuAction(camera.isVisible ? String(localized: "Hide Camera") : String(localized: "Show Camera"), key: AppCoordinator.shortcutKey) {
             [weak self] in self?.camera.toggle()
         }
         // Shown for reference; the global hot key does the work even when the menu is closed.
@@ -53,17 +53,17 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         menu.addItem(toggle)
         menu.addItem(.separator())
 
-        menu.addItem(submenu("Size", items: CameraModel.Size.allCases.map { size in
+        menu.addItem(submenu(String(localized: "Size"), items: CameraModel.Size.allCases.map { size in
             MenuAction(size.title, isOn: model.size == size) { [weak self] in
                 self?.showing { $0.morph(to: $0.model.shape, size: size) }
             }
         }))
-        menu.addItem(submenu("Shape", items: CameraModel.Shape.allCases.map { shape in
+        menu.addItem(submenu(String(localized: "Shape"), items: CameraModel.Shape.allCases.map { shape in
             MenuAction(shape.title, isOn: model.shape == shape) { [weak self] in
                 self?.showing { $0.morph(to: shape, size: $0.model.size) }
             }
         }))
-        menu.addItem(submenu("Effect", items: CameraModel.Effect.allCases.map { effect in
+        menu.addItem(submenu(String(localized: "Effect"), items: CameraModel.Effect.allCases.map { effect in
             let action = MenuAction(effect.title, isOn: model.effect == effect) { [weak self] in
                 self?.showing { $0.model.select(effect) }
             }
@@ -72,13 +72,13 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         }))
         let devices = NSMenu()
         model.addDeviceItems(to: devices)
-        let deviceItem = NSMenuItem(title: "Camera and Microphone", action: nil, keyEquivalent: "")
+        let deviceItem = NSMenuItem(title: String(localized: "Camera and Microphone"), action: nil, keyEquivalent: "")
         deviceItem.submenu = devices
         menu.addItem(deviceItem)
         menu.addItem(.separator())
 
-        menu.addItem(MenuAction("About Blob Camera") { [weak self] in self?.showAbout() })
-        let quit = NSMenuItem(title: "Quit Blob Camera", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(MenuAction(String(localized: "About Blob Camera")) { [weak self] in self?.showAbout() })
+        let quit = NSMenuItem(title: String(localized: "Quit Blob Camera"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         quit.target = NSApp
         menu.addItem(quit)
     }
@@ -101,7 +101,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         let paragraph = NSMutableParagraphStyle()
         paragraph.alignment = .center
         let credits = NSAttributedString(
-            string: "Your camera in a floating bubble.\n\nShow and hide it  \(AppCoordinator.shortcutLabel)",
+            string: String(localized: "Your camera in a floating bubble.\n\nShow and hide it  \(AppCoordinator.shortcutLabel)"),
             attributes: [
                 .font: NSFont.systemFont(ofSize: 11),
                 .foregroundColor: NSColor.secondaryLabelColor,

@@ -1,0 +1,186 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "comment" : "Privacy - Camera Usage Description",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera viser dit kamera i en svævende boble på skærmen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera zeigt deine Kamera in einer schwebenden Blase auf dem Bildschirm."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera muestra tu cámara en una burbuja flotante en la pantalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera affiche votre caméra dans une bulle flottante à l’écran."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera आपके कैमरे को स्क्रीन पर एक तैरते बबल में दिखाता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera mostra la videocamera in una bolla fluttuante sullo schermo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera は、画面上のフローティングバブルにカメラ映像を表示します。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera viser kameraet ditt i en svevende boble på skjermen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera pokazuje obraz z kamery w pływającej bańce na ekranie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera показывает изображение с камеры в парящем пузыре на экране."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera visar din kamera i en svävande bubbla på skärmen."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera показує зображення з камери в плаваючій бульбашці на екрані."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera hiển thị camera của bạn trong một bong bóng nổi trên màn hình."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera 会在屏幕上的浮动气泡中显示你的摄像头画面。"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "Privacy - Microphone Usage Description",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera får boblens kant til at lyse, når du taler. Intet bliver optaget."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera lässt den Rand der Blase leuchten, wenn du sprichst. Es wird nichts aufgenommen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera ilumina el borde de la burbuja cuando hablas. No se graba nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera illumine le bord de la bulle quand vous parlez. Rien n’est enregistré."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके बोलने पर Blob Camera बबल का किनारा रोशन करता है। कुछ भी रिकॉर्ड नहीं होता।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera illumina il bordo della bolla quando parli. Non viene registrato nulla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "話すと Blob Camera がバブルの縁を光らせます。録音は一切しません。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera får kanten på boblen til å lyse når du snakker. Ingenting blir tatt opp."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera podświetla krawędź bańki, gdy mówisz. Nic nie jest nagrywane."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera подсвечивает край пузыря, когда вы говорите. Ничего не записывается."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera får bubblans kant att lysa när du pratar. Inget spelas in."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera підсвічує край бульбашки, коли ви говорите. Нічого не записується."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blob Camera làm sáng viền bong bóng khi bạn nói. Không có gì được ghi lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你说话时，Blob Camera 会点亮气泡边缘。不会录制任何内容。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

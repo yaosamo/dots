@@ -23,9 +23,9 @@ final class CameraModel: ObservableObject {
 
         var title: String {
             switch self {
-            case .circle: "Circle"
-            case .portrait: "Portrait rectangle"
-            case .blob: "Blob"
+            case .circle: String(localized: "Circle")
+            case .portrait: String(localized: "Portrait rectangle")
+            case .blob: String(localized: "Blob")
             }
         }
     }
@@ -56,15 +56,23 @@ final class CameraModel: ObservableObject {
 
         var title: String {
             switch self {
-            case .none: "None"
-            case .electric: "Electric"
-            case .fire: "Fire"
-            case .rainbow: "Rainbow"
-            case .cloud: "Cloud"
+            case .none: String(localized: "None")
+            case .electric: String(localized: "Electric")
+            case .fire: String(localized: "Fire")
+            case .rainbow: String(localized: "Rainbow")
+            case .cloud: String(localized: "Cloud")
             }
         }
 
-        var help: String { "Effect: \(title.lowercased())" }
+        var help: String {
+            switch self {
+            case .none: String(localized: "Effect: none")
+            case .electric: String(localized: "Effect: electric")
+            case .fire: String(localized: "Effect: fire")
+            case .rainbow: String(localized: "Effect: rainbow")
+            case .cloud: String(localized: "Effect: cloud")
+            }
+        }
 
         var next: Effect {
             let all = Effect.allCases
@@ -84,7 +92,13 @@ final class CameraModel: ObservableObject {
             }
         }
 
-        var title: String { rawValue.capitalized }
+        var title: String {
+            switch self {
+            case .small: String(localized: "Small")
+            case .medium: String(localized: "Medium")
+            case .large: String(localized: "Large")
+            }
+        }
 
         var next: Size {
             let all = Size.allCases
@@ -165,10 +179,10 @@ final class CameraModel: ObservableObject {
 
     /// The cameras and microphones, as the bubble's menu and the menu bar's submenu both list them.
     func addDeviceItems(to menu: NSMenu) {
-        menu.addItem(.sectionHeader(title: "Camera"))
+        menu.addItem(.sectionHeader(title: String(localized: "Camera")))
         let camera = CameraSession.camera(id: cameraID)?.uniqueID
         let cameras = CameraSession.cameras()
-        if cameras.isEmpty { menu.addItem(DeviceMenuItem(title: "No camera found", isOn: false, action: nil)) }
+        if cameras.isEmpty { menu.addItem(DeviceMenuItem(title: String(localized: "No camera found"), isOn: false, action: nil)) }
         for device in cameras {
             menu.addItem(DeviceMenuItem(title: device.localizedName, isOn: device.uniqueID == camera) { [weak self] in
                 self?.selectCamera(device.uniqueID)
@@ -176,10 +190,10 @@ final class CameraModel: ObservableObject {
         }
 
         menu.addItem(.separator())
-        menu.addItem(.sectionHeader(title: "Microphone"))
+        menu.addItem(.sectionHeader(title: String(localized: "Microphone")))
         let microphones = CameraSession.microphones()
         let microphone = microphones.first { $0.uniqueID == microphoneID && !isMicrophoneDenied }?.uniqueID
-        menu.addItem(DeviceMenuItem(title: "None", isOn: microphone == nil) { [weak self] in
+        menu.addItem(DeviceMenuItem(title: String(localized: "None"), isOn: microphone == nil) { [weak self] in
             self?.selectMicrophone(nil)
         })
         for device in microphones {
@@ -188,11 +202,11 @@ final class CameraModel: ObservableObject {
             })
         }
         if isMicrophoneDenied {
-            menu.addItem(DeviceMenuItem(title: "Allow Microphone in System Settings…", isOn: false) {
+            menu.addItem(DeviceMenuItem(title: String(localized: "Allow Microphone in System Settings…"), isOn: false) {
                 NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone")!)
             })
         } else {
-            let hint = NSMenuItem(title: "The bubble's edge glows as you speak", action: nil, keyEquivalent: "")
+            let hint = NSMenuItem(title: String(localized: "The bubble's edge glows as you speak"), action: nil, keyEquivalent: "")
             hint.isEnabled = false
             menu.addItem(hint)
         }
