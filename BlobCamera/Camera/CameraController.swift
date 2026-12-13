@@ -103,8 +103,14 @@ final class CameraModel: ObservableObject {
         .timingCurve(morphCurve.0, morphCurve.1, morphCurve.2, morphCurve.3, duration: morphDuration)
     }
 
+    #if DEBUG
+    // Store screenshots: BLOB_CAMERA_SHAPE and BLOB_CAMERA_SIZE pick how the bubble starts.
+    @Published private(set) var shape = Shape(rawValue: ProcessInfo.processInfo.environment["BLOB_CAMERA_SHAPE"] ?? "") ?? .blob
+    @Published private(set) var size = Size(rawValue: ProcessInfo.processInfo.environment["BLOB_CAMERA_SIZE"] ?? "") ?? .large
+    #else
     @Published private(set) var shape: Shape = .blob
     @Published private(set) var size: Size = .large
+    #endif
     @Published var isDenied = false
     /// Whether the camera is on screen: the effect rim only animates while it is (a hidden window's
     /// SwiftUI animations keep running otherwise).

@@ -41,6 +41,11 @@
   .card { position: absolute; left: 50%; top: 260px; translate: -50% 0; border-radius: 22px; overflow: hidden;
           box-shadow: 0 30px 60px -24px rgb(20 30 60 / 0.35), 0 2px 6px rgb(20 30 60 / 0.08); background: #222; }
   .card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Cards built from layers: a backdrop (the desktop) and the app's own windows on it. A window
+     capture is 2x, so it shows at half its pixel size, centered on its `at` point. */
+  .card .bubble { position: absolute; width: auto; height: auto; object-fit: fill; translate: -50% -50%; }
+  .card.at { translate: none; }
+  .caption { position: absolute; text-align: center; font-size: 24px; font-weight: 500; }
 
   /* Callouts, half on the card, half off it. */
   .pill { position: absolute; display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 20px 0 15px;
@@ -72,10 +77,37 @@
     document.getElementById("label").textContent = shot.label;
     document.getElementById("title").textContent = shot.title;
     document.getElementById("sub").textContent = shot.sub;
-    const card = document.getElementById("card");
-    card.style.width = `${shot.card.width}px`;
-    card.style.height = `${shot.card.height}px`;
-    document.getElementById("capture").src = shot.capture;
+    const first = document.getElementById("card");
+    const cards = shot.cards ?? [{ width: shot.card.width, height: shot.card.height, capture: shot.capture }];
+    cards.forEach((c, i) => {
+      const card = i === 0 ? first : first.cloneNode(false);
+      if (i > 0) document.body.append(card);
+      card.style.width = `${c.width}px`;
+      card.style.height = `${c.height}px`;
+      if (c.at) { card.classList.add("at"); Object.assign(card.style, c.at); }
+      card.innerHTML = "";
+      const back = document.createElement("img");
+      back.src = c.capture ?? c.backdrop;
+      if (c.backdropPosition) back.style.objectPosition = c.backdropPosition;
+      card.append(back);
+      for (const b of c.bubbles ?? []) {
+        const img = document.createElement("img");
+        img.className = "bubble";
+        img.onload = () => { const z = b.scale ?? 0.5; img.style.width = `${img.naturalWidth * z}px`; img.style.height = `${img.naturalHeight * z}px`; };
+        img.src = b.src;
+        img.style.left = `${b.x}px`;
+        img.style.top = `${b.y}px`;
+        card.append(img);
+      }
+      if (c.caption) {
+        const cap = document.createElement("div");
+        cap.className = "caption";
+        cap.textContent = c.caption;
+        const r = { left: parseFloat(c.at?.left ?? 720 - c.width / 2), top: parseFloat(c.at?.top ?? 260) };
+        Object.assign(cap.style, { left: `${r.left}px`, width: `${c.width}px`, top: `${r.top + c.height + 22}px` });
+        document.body.append(cap);
+      }
+    });
     for (const pill of shot.pills ?? []) {
       const el = document.createElement("div");
       el.className = "pill";

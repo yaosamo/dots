@@ -21,21 +21,39 @@ card so new ones match. The tools live in `marketing/`; the site's files in `sit
 | # | File | Headline |
 |---|------|----------|
 | 01 | `marketing/store/out/01-blob-camera.png` | Your camera, in a blob. |
-| 02 | `marketing/store/out/02-effects.png` | Float on a cloud. (camera effects) |
+| 02 | `marketing/store/out/02-effects.png` | Float on a cloud. (fire, cloud, rainbow) |
+| 03 | `marketing/store/out/03-shapes.png` | Circle, portrait or blob. |
 
-Both are the 1.x camera shots with the Dots bar painted out by `marketing/store/paint-out.swift`
-(`swift paint-out.swift in.png out.png x,y,radius,top …`), and 01's header re-lettered in the
-template's type.
+The person on camera is the anime girl from the app icon, in four scenes made with ChatGPT
+(`marketing/store/captures/scenes/`), on a generated pink and violet desktop
+(`marketing/store/captures/backdrop.jpg`). Every bubble is the real app: a window capture of a
+Debug build that shows a scene as its camera.
+
+**Capture a bubble:** build Debug without the sandbox, so it can read the picture from anywhere,
+then launch it with the scene, shape, size and effect, and capture only its window (transparent,
+with its shadow):
+
+```sh
+xcodebuild -project BlobCamera.xcodeproj -scheme "Blob Camera" -configuration Debug \
+  -derivedDataPath /tmp/bc ENABLE_APP_SANDBOX=NO build
+BLOB_CAMERA_STILL=$PWD/marketing/store/captures/scenes/girl-wave.jpg BLOB_CAMERA_SHAPE=blob \
+  BLOB_CAMERA_SIZE=large "/tmp/bc/Build/Products/Debug/Blob Camera.app/Contents/MacOS/Blob Camera" \
+  -blob.hasLaunched YES -camera.effect none &
+screencapture -x -l <window id> marketing/store/captures/<name>.png   # the app's window, from CGWindowList
+```
+
+`BLOB_CAMERA_STILL`, `BLOB_CAMERA_SHAPE` (circle, portrait, blob) and `BLOB_CAMERA_SIZE` (small,
+medium, large) exist only in Debug builds; `-camera.effect` is none, electric, fire, rainbow or cloud.
+The blob wobbles, so take a few and keep the most blobby. Then place the capture on a card in
+`marketing/store/shots.js` and `marketing/store/render.sh <name>`.
 
 **The look** (set by `marketing/store/template.html`; never restyle one): the light sky with the
 site's clouds behind the card's top edge; a green dot and a label; a headline (Figtree 600, a short
 sentence with a full stop); one line under it; the capture in a card with 22 px corners and a soft
 shadow, its top 260 px down; two or three white pills, each half on the card and half off it.
 
-**Make a new one:** capture the screen (`screencapture -x capture.png`), crop it to 16:10 or 16:9
-around the bubble at full resolution (`ffmpeg -i capture.png -vf crop=W:H:X:Y
-marketing/store/captures/<name>.png`), add it to `marketing/store/shots.js` (label, tint `camera`,
-title, sub, card size in CSS px, pills), then `marketing/store/render.sh <name>`.
+A card can also be a plain screen capture (`capture` instead of `backdrop` and `bubbles`), cropped
+to 16:10 around the bubble at full resolution.
 
 ## Site clip
 

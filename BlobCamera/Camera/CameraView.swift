@@ -263,6 +263,15 @@ final class CameraBubbleView: NSView {
     private var videoAspect: CGFloat = 16 / 9
     private var voiceLevel: CGFloat = 0
     private let previewLayer: AVCaptureVideoPreviewLayer
+    #if DEBUG
+    private let stillLayer = CALayer()
+    #endif
+    private func setVideoFrame(_ frame: CGRect) {
+        previewLayer.frame = frame
+        #if DEBUG
+        stillLayer.frame = frame
+        #endif
+    }
     private var startObserver: NSObjectProtocol?
     /// Off for previews embedded in another window (Welcome), which shouldn't move with the bubble.
     var dragsWindow = true
@@ -286,6 +295,15 @@ final class CameraBubbleView: NSView {
 
         previewLayer.videoGravity = .resizeAspectFill
         clipLayer.addSublayer(previewLayer)
+        #if DEBUG
+        // Store screenshots: BLOB_CAMERA_STILL=/path/to/16x9.png shows that picture over the video.
+        if let path = ProcessInfo.processInfo.environment["BLOB_CAMERA_STILL"],
+           let image = NSImage(contentsOfFile: path)?.cgImage(forProposedRect: nil, context: nil, hints: nil) {
+            stillLayer.contents = image
+            stillLayer.contentsGravity = .resizeAspectFill
+            clipLayer.addSublayer(stillLayer)
+        }
+        #endif
         layer?.addSublayer(shadowLayer)
         layer?.addSublayer(clipLayer)
 
@@ -326,7 +344,7 @@ final class CameraBubbleView: NSView {
         // An explicit shadow shape (animating along): without one, Core Animation works it out from
         // the pixels, offscreen, every time the window redraws, which with live video is every frame.
         if clipLayer.mask == nil { shadowLayer.shadowPath = Self.roundedPath(bounds, cornerRadius) }
-        previewLayer.frame = bounds
+        setVideoFrame(bounds)
         CATransaction.commit()
     }
 
@@ -369,7 +387,7 @@ final class CameraBubbleView: NSView {
             // Back to the plain rounded rectangle.
             clipLayer.mask = nil
             clipLayer.masksToBounds = true
-            previewLayer.frame = clipLayer.bounds
+            setVideoFrame(clipLayer.bounds)
             shadowLayer.shadowPath = Self.roundedPath(clipLayer.bounds, clipLayer.cornerRadius)
             shadowLayer.backgroundColor = NSColor.black.cgColor
             blobOutline.isHidden = true
@@ -386,7 +404,7 @@ final class CameraBubbleView: NSView {
         // Where the blob grows past the bubble (sideways), show the camera's frame uncropped: the same
         // scale as filling the bubble, just not cut to its width, so nothing zooms.
         let natural = max(bounds.width, bounds.height * videoAspect)
-        previewLayer.frame = CGRect(x: (bounds.width - natural) / 2, y: 0, width: natural, height: bounds.height)
+        setVideoFrame(CGRect(x: (bounds.width - natural) / 2, y: 0, width: natural, height: bounds.height))
         let reach = BlobOutline.reach(for: bounds.size) * amount
         var shift = CGAffineTransform(translationX: reach, y: 0)
         blobMask.frame = bounds.insetBy(dx: -reach, dy: 0)
