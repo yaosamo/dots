@@ -264,7 +264,8 @@ final class CameraBubbleView: NSView {
     private var voiceLevel: CGFloat = 0
     private let previewLayer: AVCaptureVideoPreviewLayer
     #if DEBUG
-    private let stillLayer = CALayer()
+    private var stillLayer = CALayer()
+    private var stillLooper: AVPlayerLooper?
     #endif
     private func setVideoFrame(_ frame: CGRect) {
         previewLayer.frame = frame
@@ -297,7 +298,17 @@ final class CameraBubbleView: NSView {
         clipLayer.addSublayer(previewLayer)
         #if DEBUG
         // Store screenshots: BLOB_CAMERA_STILL=/path/to/16x9.png shows that picture over the video.
-        if let path = ProcessInfo.processInfo.environment["BLOB_CAMERA_STILL"],
+        // BLOB_CAMERA_VIDEO=/path/to/16x9.mp4 plays that clip, looping, instead.
+        if let path = ProcessInfo.processInfo.environment["BLOB_CAMERA_VIDEO"] {
+            let player = AVQueuePlayer()
+            player.isMuted = true
+            stillLooper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: URL(fileURLWithPath: path)))
+            let video = AVPlayerLayer(player: player)
+            video.videoGravity = .resizeAspectFill
+            stillLayer = video
+            clipLayer.addSublayer(video)
+            player.play()
+        } else if let path = ProcessInfo.processInfo.environment["BLOB_CAMERA_STILL"],
            let image = NSImage(contentsOfFile: path)?.cgImage(forProposedRect: nil, context: nil, hints: nil) {
             stillLayer.contents = image
             stillLayer.contentsGravity = .resizeAspectFill

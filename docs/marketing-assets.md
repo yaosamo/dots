@@ -1,6 +1,6 @@
-# Marketing assets: store screenshots, site clip, icon and link card
+# Marketing assets: store screenshots, app preview, site clip, icon and link card
 
-How to make Blob Camera's Mac App Store screenshots, the site's clip, the app icon and the link
+How to make Blob Camera's Mac App Store screenshots and app preview, the site's clip, the app icon and the link
 card so new ones match. The tools live in `marketing/`; the site's files in `site/`.
 
 ## Before capturing anything
@@ -18,42 +18,82 @@ card so new ones match. The tools live in `marketing/`; the site's files in `sit
 
 **Spec:** 2880×1800 PNG, RGB, no alpha. Upload in order; the first ones show in search.
 
-| # | File | Headline |
-|---|------|----------|
+| # | File | Title |
+|---|------|-------|
 | 01 | `marketing/store/out/01-blob-camera.png` | Your camera, in a blob. |
-| 02 | `marketing/store/out/02-effects.png` | Float on a cloud. (fire, cloud, rainbow) |
-| 03 | `marketing/store/out/03-shapes.png` | Circle, portrait or blob. |
+| 02 | `marketing/store/out/02-fire.png` | Set yourself on fire. |
+| 03 | `marketing/store/out/03-cloud.png` | Or float on a cloud. |
+| 04 | `marketing/store/out/04-shapes.png` | Circle, portrait or blob. |
 
-The person on camera is the anime girl from the app icon, in four scenes made with ChatGPT
-(`marketing/store/captures/scenes/`), on a generated pink and violet desktop
-(`marketing/store/captures/backdrop.jpg`). Every bubble is the real app: a window capture of a
-Debug build that shows a scene as its camera.
+Each is a title over a desktop: the backdrop (`marketing/store/captures/backdrop.jpg`, made with
+ChatGPT), a macOS menu bar with Blob Camera's icon in it, the bubble, and the pointer. The person on
+camera is the anime girl from the app icon, in four scenes made with ChatGPT
+(`marketing/store/captures/scenes/`). Every bubble is the real app: a window capture of a Debug build
+that shows a scene as its camera. The menu bar and pointer are drawn by
+`marketing/store/tools/comp.swift`, because macOS won't capture another app's menu bar item.
 
-**Capture a bubble:** build Debug without the sandbox, so it can read the picture from anywhere,
-then launch it with the scene, shape, size and effect, and capture only its window (transparent,
-with its shadow):
+**1. Build Debug without the sandbox**, so it can read pictures and clips from anywhere, and the tools:
 
 ```sh
+export S=/tmp/blob-store
 xcodebuild -project BlobCamera.xcodeproj -scheme "Blob Camera" -configuration Debug \
-  -derivedDataPath /tmp/bc ENABLE_APP_SANDBOX=NO build
-BLOB_CAMERA_STILL=$PWD/marketing/store/captures/scenes/girl-wave.jpg BLOB_CAMERA_SHAPE=blob \
-  BLOB_CAMERA_SIZE=large "/tmp/bc/Build/Products/Debug/Blob Camera.app/Contents/MacOS/Blob Camera" \
-  -blob.hasLaunched YES -camera.effect none &
-screencapture -x -l <window id> marketing/store/captures/<name>.png   # the app's window, from CGWindowList
+  -derivedDataPath $S/dd2 ENABLE_APP_SANDBOX=NO build
+cd marketing/store/tools
+for t in mouse winid rec; do swiftc -O $t.swift -o $t; done
+swiftc -Onone comp.swift -o comp    # its -O build crashes in video mode
 ```
 
-`BLOB_CAMERA_STILL`, `BLOB_CAMERA_SHAPE` (circle, portrait, blob) and `BLOB_CAMERA_SIZE` (small,
-medium, large) exist only in Debug builds; `-camera.effect` is none, electric, fire, rainbow or cloud.
-The blob wobbles, so take a few and keep the most blobby. Then place the capture on a card in
-`marketing/store/shots.js` and `marketing/store/render.sh <name>`.
+**2. Capture a bubble** with the pointer over it: `./capd.sh <scene> <out.png> <shape> <effect> <x> <y>`
+launches the app with the scene, moves the real pointer to x,y (screen points) so the controls show,
+and captures only its window (transparent, no shadow). For example
+`./capd.sh neon ../captures/windows/neon-fire.png blob fire 1280 788`. Fire and cloud need a few
+seconds to build up (`WAIT=11`). It assumes a 2560×1440 screen; the hover buttons are at y 788
+(blob, circle) or 853 (portrait), x 1228 size, 1254 shape, 1280 effects, 1306 camera, 1332 close.
 
-**The look** (set by `marketing/store/template.html`; never restyle one): the light sky with the
-site's clouds behind the card's top edge; a green dot and a label; a headline (Figtree 600, a short
-sentence with a full stop); one line under it; the capture in a card with 22 px corners and a soft
-shadow, its top 260 px down; two or three white pills, each half on the card and half off it.
+`BLOB_CAMERA_STILL`, `BLOB_CAMERA_VIDEO`, `BLOB_CAMERA_SHAPE` (circle, portrait, blob) and
+`BLOB_CAMERA_SIZE` (small, medium, large) exist only in Debug builds; `-camera.effect` is none,
+electric, fire, rainbow or cloud.
 
-A card can also be a plain screen capture (`capture` instead of `backdrop` and `bubbles`), cropped
-to 16:10 around the bubble at full resolution.
+**3. Put it on the desktop:**
+`./comp still ../captures/backdrop.jpg <window.png> <x,y> <pointer x,y|none> <region x,y,w,h> 2480 <out.png>`
+places the window at x,y on a 2560×1440 screen, draws the menu bar and the pointer, and crops the
+region (16:10; the live shots use `1280,0,1280,800`). The tray icon is at `./comp tray`.
+
+**4. Render:** add the desktop to `marketing/store/shots.js`, then `marketing/store/render.sh <name>`.
+
+**The look** (set by `marketing/store/template.html`; never restyle one): a pale background; only a
+title (Figtree 600, 64 px, a short sentence with a full stop); under it the desktop in a card with
+20 px corners and a soft shadow, 1152×720, its top 150 px down.
+
+## App Preview video
+
+`marketing/store/out/app-preview.mp4`: 1920×1080, 30 fps, H.264 High, a silent stereo AAC track
+(the App Store wants one), 24 s. It's the real app recorded twice and joined:
+
+- **Take A** (`tools/takeA.sh`): the waving girl, hidden, the pointer goes to the menu bar icon and the
+  bubble comes back, then shape goes blob, circle, portrait, blob.
+- **Take B** (`tools/takeB.sh`): the neon-room girl through electric, fire, rainbow and cloud, then a
+  drag across the screen.
+
+The girl moves because the app plays a clip as its camera (`BLOB_CAMERA_VIDEO`): 5 s clips made with
+Kling 4.0 Flash from the scenes (first frame), played forward then back so they loop (`marketing/store/captures/clips/`)
+(`ffmpeg -i raw.mp4 -filter_complex "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1,fps=30,format=yuv420p" -an loop.mp4`).
+Keep the clip's corners out of the bubble: Kling marks them.
+
+Each take script launches the app, starts `rec` (frames of the app's window at 2× plus where it was
+and where the pointer was, 60 times a second), and drives the real pointer and the hotkey with
+`mouse`. The pointer really moves, so leave the Mac alone while it runs. Showing the bubble from the
+menu bar icon is done with the hotkey (⌃⇧1) while the pointer is over where the icon is drawn.
+Then composite and join:
+
+```sh
+./comp video ../captures/backdrop.jpg $S/takeA 0.9,11.6 960,0,1600,900 1920 2.68 |
+  ffmpeg -f rawvideo -pix_fmt bgra -s 1920x1080 -r 30 -i - -c:v libx264 -crf 15 -pix_fmt yuv420p a.mp4
+```
+
+(`from,to` seconds of the take, the region, the width, and the times the menu bar icon is pressed.)
+Join with ffmpeg's `concat` filter and `anullsrc=channel_layout=stereo:sample_rate=48000` with
+`-shortest`.
 
 ## Site clip
 
