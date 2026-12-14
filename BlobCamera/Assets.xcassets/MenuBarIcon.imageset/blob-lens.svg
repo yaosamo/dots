@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+  <!-- Concept 1: Blob Lens (macOS Menu Bar Template Icon, 22x22 pt) -->
+  <!-- Expressive organic liquid blob with negative-space camera lens & specular glint -->
+  <path
+    fill="#000000"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M8.2 2.4
+       C11.4 1.8 13.1 4.3 14.6 5.4
+       C16.1 6.5 19.6 7.4 19.7 10.8
+       C19.8 14.2 17.6 17.8 13.8 19.0
+       C10.0 20.2 6.6 19.5 4.4 17.2
+       C2.2 14.9 1.9 11.4 3.2 7.8
+       C4.5 4.2 5.0 3.0 8.2 2.4 Z
+       M10.6 6.8
+       A4.4 4.4 0 1 0 10.6 15.6
+       A4.4 4.4 0 1 0 10.6 6.8 Z
+       M10.6 8.5
+       A2.7 2.7 0 1 1 10.6 13.9
+       A2.7 2.7 0 1 1 10.6 8.5 Z
+       M11.7 9.6
+       A0.9 0.9 0 1 0 11.7 11.4
+       A0.9 0.9 0 1 0 11.7 9.6 Z"
+  />
+</svg>
